@@ -1,0 +1,215 @@
+html,
+body,
+#app {
+  margin: 0;
+  padding: 0;
+  min-height: 100%;
+  font-family: var(--font-sans);
+  font-size: 14px;
+  line-height: 1.6;
+  background-color: #f3f2ee;
+  background-image:
+    radial-gradient(at 15% 0%, rgba(214, 182, 130, 0.14) 0px, transparent 48%),
+    radial-gradient(at 88% 8%, rgba(23, 23, 23, 0.04) 0px, transparent 42%);
+  background-attachment: fixed;
+  color: var(--color-foreground);
+  -webkit-font-smoothing: antialiased;
+  -moz-osx-font-smoothing: grayscale;
+}
+
+*,
+*::before,
+*::after {
+  box-sizing: border-box;
+}
+
+.font-serif {
+  font-family: var(--font-serif);
+}
+
+.font-mono {
+  font-family: var(--font-mono);
+  font-variant-numeric: tabular-nums;
+}
+
+:focus-visible {
+  outline: 1.5px solid var(--color-ring);
+  outline-offset: 2px;
+}
+
+/* Precision Double-Bezel & Inner Highlight Surface System */
+.luxury-surface {
+  background: rgba(255, 255, 255, 0.88);
+  backdrop-filter: blur(12px);
+  border-radius: 20px;
+  border: 1px solid rgba(23, 23, 23, 0.075);
+  box-shadow:
+    inset 0 1px 0 rgba(255, 255, 255, 0.95),
+    0 1px 2px rgba(17, 17, 17, 0.03),
+    0 12px 32px -12px rgba(17, 17, 17, 0.08);
+  transition:
+    transform 280ms cubic-bezier(0.22, 1, 0.36, 1),
+    box-shadow 280ms cubic-bezier(0.22, 1, 0.36, 1),
+    border-color 280ms cubic-bezier(0.22, 1, 0.36, 1);
+}
+
+.luxury-surface-interactive:hover {
+  transform: translateY(-3px);
+  border-color: rgba(154, 107, 38, 0.32);
+  box-shadow:
+    inset 0 1px 0 rgba(255, 255, 255, 1),
+    0 2px 6px rgba(17, 17, 17, 0.04),
+    0 20px 44px -14px rgba(17, 17, 17, 0.13);
+}
+
+/* Outer frame bezel wrapper for Bento / Featured panels */
+.bezel-frame {
+  padding: 5px;
+  border-radius: 24px;
+  background: linear-gradient(145deg, rgba(255, 255, 255, 0.72), rgba(23, 23, 23, 0.035));
+  border: 1px solid rgba(23, 23, 23, 0.06);
+  box-shadow: 0 16px 36px -18px rgba(17, 17, 17, 0.12);
+}
+
+/* Element Plus Cards aligned with double-bezel look */
+.el-card {
+  background: rgba(255, 255, 255, 0.9) !important;
+  backdrop-filter: blur(10px);
+  border-radius: 20px !important;
+  border: 1px solid rgba(23, 23, 23, 0.075) !important;
+  box-shadow:
+    inset 0 1px 0 rgba(255, 255, 255, 0.92),
+    0 10px 28px -12px rgba(17, 17, 17, 0.07) !important;
+  transition: transform var(--transition-base), box-shadow var(--transition-base), border-color var(--transition-base) !important;
+}
+
+.el-card__header {
+  border-bottom: 1px solid rgba(23, 23, 23, 0.06) !important;
+  padding: 20px 24px !important;
+}
+
+.el-card__body {
+  padding: 24px !important;
+}
+
+/* Precision Inputs */
+.el-input__wrapper,
+.el-select__wrapper,
+.el-textarea__inner {
+  box-shadow:
+    inset 0 1px 2px rgba(17, 17, 17, 0.03),
+    0 0 0 1px rgba(23, 23, 23, 0.1) inset !important;
+  border-radius: 10px !important;
+  background-color: rgba(255, 255, 255, 0.9) !important;
+  transition: box-shadow var(--transition-fast), background-color var(--transition-fast) !important;
+}
+
+.el-input__wrapper.is-focus,
+.el-select__wrapper.is-focused,
+.el-textarea__inner:focus {
+  background-color: #ffffff !important;
+  box-shadow:
+    0 0 0 1.5px #171717 inset,
+    0 0 0 4px rgba(23, 23, 23, 0.06) !important;
+}
+
+/* Pill / Precision Buttons */
+.el-button {
+  border-radius: 10px !important;
+  font-weight: 500 !important;
+  letter-spacing: 0.01em;
+  transition: all var(--transition-fast) !important;
+}
+
+.el-button--primary {
+  background: linear-gradient(180deg, #262626 0%, #141414 100%) !important;
+  border: 1px solid #141414 !important;
+  box-shadow:
+    inset 0 1px 0 rgba(255, 255, 255, 0.16),
+    0 4px 12px -2px rgba(23, 23, 23, 0.28) !important;
+  color: #ffffff !important;
+}
+
+.el-button--primary:hover,
+.el-button--primary:focus {
+  background: linear-gradient(180deg, #333333 0%, #1c1c1c 100%) !important;
+  transform: translateY(-1px);
+  box-shadow:
+    inset 0 1px 0 rgba(255, 255, 255, 0.2),
+    0 8px 18px -4px rgba(23, 23, 23, 0.35) !important;
+}
+
+.el-button.is-plain {
+  background: rgba(255, 255, 255, 0.8) !important;
+  border-color: rgba(23, 23, 23, 0.12) !important;
+  color: #171717 !important;
+  box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.9) !important;
+}
+
+.el-button.is-plain:hover {
+  background: #ffffff !important;
+  border-color: rgba(23, 23, 23, 0.28) !important;
+}
+
+/* Segmented Radio Group */
+.el-radio-group {
+  background: rgba(23, 23, 23, 0.045);
+  padding: 3px;
+  border-radius: 11px;
+}
+
+.el-radio-button__inner {
+  border: none !important;
+  border-radius: 8px !important;
+  background: transparent !important;
+  color: var(--color-muted-foreground) !important;
+  font-weight: 500 !important;
+  box-shadow: none !important;
+}
+
+.el-radio-button__original-radio:checked + .el-radio-button__inner {
+  background-color: #ffffff !important;
+  color: #171717 !important;
+  box-shadow:
+    0 1px 3px rgba(17, 17, 17, 0.08),
+    0 0 0 1px rgba(23, 23, 23, 0.05) !important;
+}
+
+.el-dialog {
+  border-radius: 22px !important;
+  box-shadow: var(--shadow-lg) !important;
+  border: 1px solid rgba(23, 23, 23, 0.08) !important;
+}
+
+.el-drawer {
+  background-color: #f6f5f2 !important;
+}
+
+.el-tag {
+  border-radius: 7px !important;
+  font-weight: 500 !important;
+}
+
+@keyframes fadeRise {
+  from {
+    opacity: 0;
+    transform: translateY(10px);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+.fade-rise {
+  animation: fadeRise 380ms cubic-bezier(0.22, 1, 0.36, 1) both;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  *,
+  *::before,
+  *::after {
+    animation-duration: 0.01ms !important;
+    transition-duration: 0.01ms !important;
+  }
+}

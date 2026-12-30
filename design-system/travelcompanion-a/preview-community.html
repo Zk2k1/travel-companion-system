@@ -1,0 +1,826 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>TravelCompanion · 方案 A 静态设计预览（陶土红）</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=DM+Sans:opsz,wght@9..40,400;9..40,500;9..40,600;9..40,700&display=swap" rel="stylesheet" />
+  <style>
+    :root {
+      --bg: #ffffff;
+      --bg-soft: #f7f7f7;
+      --ink: #111827;
+      --ink-secondary: #374151;
+      --ink-muted: #6b7280;
+      --line: #ebebeb;
+      --line-strong: #dddddd;
+      --brand: #d94e41;
+      --brand-hover: #c43f33;
+      --brand-soft: #fdf2f0;
+      --radius-card: 16px;
+      --radius-pill: 999px;
+      --font: 'DM Sans', -apple-system, BlinkMacSystemFont, 'PingFang SC', 'HarmonyOS Sans SC', 'Microsoft YaHei', sans-serif;
+      --ease-out: cubic-bezier(0.22, 1, 0.36, 1);
+      --ease-spring: cubic-bezier(0.34, 1.32, 0.64, 1);
+    }
+
+    * { box-sizing: border-box; }
+    html, body {
+      margin: 0;
+      padding: 0;
+      background: var(--bg);
+      color: var(--ink);
+      font-family: var(--font);
+      -webkit-font-smoothing: antialiased;
+    }
+
+    /* ---------- Preview Notice Strip ---------- */
+    .preview-banner {
+      background: #111827;
+      color: rgba(255,255,255,0.88);
+      font-size: 12px;
+      text-align: center;
+      padding: 8px 16px;
+      letter-spacing: 0.02em;
+    }
+    .preview-banner strong { color: #fca5a5; font-weight: 600; }
+
+    /* ---------- Top Navigation Bar ---------- */
+    .navbar {
+      position: sticky;
+      top: 0;
+      z-index: 40;
+      background: rgba(255,255,255,0.96);
+      backdrop-filter: blur(12px);
+      border-bottom: 1px solid var(--line);
+      transition: box-shadow 220ms var(--ease-out);
+    }
+    .navbar.is-scrolled {
+      box-shadow: 0 2px 12px rgba(0,0,0,0.05);
+    }
+    .nav-inner {
+      max-width: 1320px;
+      margin: 0 auto;
+      height: 76px;
+      padding: 0 28px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 20px;
+    }
+    .brand {
+      display: inline-flex;
+      align-items: center;
+      gap: 9px;
+      text-decoration: none;
+      color: var(--brand);
+      font-weight: 700;
+      font-size: 18px;
+      letter-spacing: -0.02em;
+      flex-shrink: 0;
+    }
+    .brand svg { width: 26px; height: 26px; }
+
+    /* Centered Search Pill */
+    .search-pill {
+      display: flex;
+      align-items: center;
+      background: #ffffff;
+      border: 1px solid var(--line-strong);
+      border-radius: var(--radius-pill);
+      height: 48px;
+      padding: 0 6px 0 20px;
+      box-shadow: 0 1px 4px rgba(0,0,0,0.06), 0 4px 12px rgba(0,0,0,0.04);
+      cursor: pointer;
+      transition: transform 240ms var(--ease-spring), box-shadow 220ms var(--ease-out), border-color 200ms ease;
+    }
+    .search-pill:hover {
+      box-shadow: 0 2px 8px rgba(0,0,0,0.08), 0 6px 18px rgba(0,0,0,0.06);
+    }
+    .search-pill.is-expanded {
+      transform: scale(1.04);
+      border-color: var(--ink);
+      box-shadow: 0 12px 32px rgba(0,0,0,0.12);
+    }
+    .search-seg {
+      font-size: 13.5px;
+      font-weight: 600;
+      color: var(--ink);
+      padding: 0 14px;
+      white-space: nowrap;
+    }
+    .search-seg.is-muted {
+      font-weight: 400;
+      color: var(--ink-muted);
+    }
+    .search-sep {
+      width: 1px;
+      height: 22px;
+      background: var(--line);
+    }
+    .search-btn {
+      width: 34px;
+      height: 34px;
+      border-radius: 50%;
+      border: none;
+      background: var(--brand);
+      color: #fff;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      cursor: pointer;
+      margin-left: 8px;
+      transition: background 180ms ease, transform 180ms var(--ease-spring);
+    }
+    .search-btn:hover { background: var(--brand-hover); transform: scale(1.06); }
+
+    .nav-right {
+      display: flex;
+      align-items: center;
+      gap: 6px;
+      flex-shrink: 0;
+    }
+    .nav-link {
+      font-size: 13.5px;
+      font-weight: 500;
+      color: var(--ink-secondary);
+      padding: 9px 14px;
+      border-radius: var(--radius-pill);
+      text-decoration: none;
+      transition: background 180ms ease, color 180ms ease;
+    }
+    .nav-link:hover { background: var(--bg-soft); color: var(--ink); }
+    .nav-link.is-cta {
+      background: var(--brand-soft);
+      color: var(--brand);
+      font-weight: 600;
+    }
+    .nav-link.is-cta:hover { background: #fbe4e1; }
+    .user-pill {
+      display: inline-flex;
+      align-items: center;
+      gap: 9px;
+      border: 1px solid var(--line-strong);
+      border-radius: var(--radius-pill);
+      padding: 4px 5px 4px 12px;
+      margin-left: 6px;
+      cursor: pointer;
+      background: #fff;
+      transition: box-shadow 180ms ease;
+    }
+    .user-pill:hover { box-shadow: 0 2px 8px rgba(0,0,0,0.08); }
+    .avatar {
+      width: 28px;
+      height: 28px;
+      border-radius: 50%;
+      background: var(--ink);
+      color: #fff;
+      font-size: 12px;
+      font-weight: 600;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+    }
+
+    /* ---------- Backdrop for Expanded Search ---------- */
+    .search-backdrop {
+      position: fixed;
+      inset: 0;
+      background: rgba(17,24,39,0.22);
+      z-index: 30;
+      opacity: 0;
+      pointer-events: none;
+      transition: opacity 220ms var(--ease-out);
+    }
+    .search-backdrop.is-open { opacity: 1; pointer-events: auto; }
+
+    /* ---------- Category Tab Bar with Sliding Underline ---------- */
+    .cat-bar {
+      position: sticky;
+      top: 76px;
+      z-index: 25;
+      background: rgba(255,255,255,0.96);
+      backdrop-filter: blur(8px);
+      border-bottom: 1px solid var(--line);
+    }
+    .cat-inner {
+      max-width: 1320px;
+      margin: 0 auto;
+      padding: 0 28px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 20px;
+    }
+    .cat-scroll {
+      position: relative;
+      display: flex;
+      align-items: center;
+      gap: 32px;
+      overflow-x: auto;
+      scrollbar-width: none;
+    }
+    .cat-scroll::-webkit-scrollbar { display: none; }
+    .cat-tab {
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      gap: 6px;
+      padding: 14px 2px 12px;
+      border: none;
+      background: transparent;
+      color: var(--ink-muted);
+      font-family: var(--font);
+      font-size: 12px;
+      font-weight: 500;
+      cursor: pointer;
+      white-space: nowrap;
+      transition: color 180ms ease;
+    }
+    .cat-tab svg { width: 22px; height: 22px; stroke-width: 1.75; }
+    .cat-tab:hover { color: var(--ink); }
+    .cat-tab.is-active { color: var(--ink); font-weight: 600; }
+    .cat-indicator {
+      position: absolute;
+      bottom: 0;
+      left: 0;
+      height: 2px;
+      background: var(--ink);
+      border-radius: 2px;
+      transition: transform 300ms var(--ease-spring), width 300ms var(--ease-spring);
+    }
+    .filter-chip {
+      display: inline-flex;
+      align-items: center;
+      gap: 7px;
+      border: 1px solid var(--line-strong);
+      background: #fff;
+      border-radius: 12px;
+      padding: 9px 14px;
+      font-size: 12.5px;
+      font-weight: 600;
+      color: var(--ink);
+      cursor: pointer;
+      flex-shrink: 0;
+      transition: border-color 180ms ease, background 180ms ease;
+    }
+    .filter-chip:hover { border-color: var(--ink); background: var(--bg-soft); }
+
+    /* ---------- Main Feed ---------- */
+    .main {
+      max-width: 1320px;
+      margin: 0 auto;
+      padding: 28px 28px 64px;
+    }
+    .feed-heading {
+      display: flex;
+      align-items: baseline;
+      justify-content: space-between;
+      margin-bottom: 20px;
+      gap: 12px;
+    }
+    .feed-heading h1 {
+      margin: 0;
+      font-size: 22px;
+      font-weight: 700;
+      letter-spacing: -0.02em;
+    }
+    .feed-count {
+      font-size: 13px;
+      color: var(--ink-muted);
+      font-variant-numeric: tabular-nums;
+    }
+
+    /* 4-Column Borderless Photo-First Grid */
+    .card-grid {
+      display: grid;
+      grid-template-columns: repeat(4, 1fr);
+      gap: 28px 24px;
+    }
+    .trip-card {
+      cursor: pointer;
+      display: flex;
+      flex-direction: column;
+      opacity: 0;
+      transform: translateY(14px);
+      animation: cardEnter 460ms var(--ease-out) forwards;
+    }
+    @keyframes cardEnter {
+      to { opacity: 1; transform: translateY(0); }
+    }
+    .cover-wrap {
+      position: relative;
+      aspect-ratio: 4 / 3;
+      border-radius: var(--radius-card);
+      overflow: hidden;
+      background: var(--bg-soft);
+      margin-bottom: 11px;
+    }
+    .cover-art {
+      width: 100%;
+      height: 100%;
+      transition: transform 520ms var(--ease-out);
+      display: block;
+    }
+    .trip-card:hover .cover-art {
+      transform: scale(1.05);
+    }
+    .cover-badge {
+      position: absolute;
+      top: 12px;
+      left: 12px;
+      padding: 4px 10px;
+      border-radius: var(--radius-pill);
+      background: rgba(255,255,255,0.92);
+      color: var(--ink);
+      font-size: 11.5px;
+      font-weight: 600;
+      box-shadow: 0 2px 8px rgba(0,0,0,0.08);
+    }
+    .fav-btn {
+      position: absolute;
+      top: 10px;
+      right: 10px;
+      width: 32px;
+      height: 32px;
+      border-radius: 50%;
+      border: none;
+      background: rgba(17,24,39,0.28);
+      backdrop-filter: blur(4px);
+      color: #fff;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      cursor: pointer;
+      transition: transform 200ms var(--ease-spring), background 180ms ease;
+    }
+    .fav-btn:hover { transform: scale(1.1); background: rgba(17,24,39,0.45); }
+    .fav-btn.is-liked { background: var(--brand); color: #fff; }
+
+    .card-row-1 {
+      display: flex;
+      justify-content: space-between;
+      align-items: baseline;
+      gap: 8px;
+    }
+    .card-title {
+      font-size: 15px;
+      font-weight: 600;
+      color: var(--ink);
+      white-space: nowrap;
+      overflow: hidden;
+      text-overflow: ellipsis;
+    }
+    .card-rating {
+      display: inline-flex;
+      align-items: center;
+      gap: 3px;
+      font-size: 13px;
+      font-weight: 500;
+      color: var(--ink);
+      font-variant-numeric: tabular-nums;
+      flex-shrink: 0;
+    }
+    .card-meta {
+      font-size: 13.5px;
+      color: var(--ink-muted);
+      margin-top: 2px;
+      font-variant-numeric: tabular-nums;
+    }
+    .card-price {
+      margin-top: 5px;
+      font-size: 14px;
+      color: var(--ink);
+      font-variant-numeric: tabular-nums;
+    }
+    .card-price strong { font-weight: 700; }
+    .card-price span { color: var(--ink-muted); font-weight: 400; }
+
+    /* ---------- Subtle Tokens Strip Footer ---------- */
+    .tokens-strip {
+      max-width: 1320px;
+      margin: 0 auto;
+      padding: 24px 28px 40px;
+      border-top: 1px solid var(--line);
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: 16px;
+      font-size: 12.5px;
+      color: var(--ink-muted);
+    }
+    .swatches { display: flex; align-items: center; gap: 14px; flex-wrap: wrap; }
+    .swatch { display: inline-flex; align-items: center; gap: 6px; font-variant-numeric: tabular-nums; }
+    .swatch i {
+      width: 14px; height: 14px; border-radius: 50%; display: inline-block;
+      border: 1px solid rgba(0,0,0,0.08);
+    }
+    .status-line { display: inline-flex; align-items: center; gap: 7px; }
+    .status-dot { width: 7px; height: 7px; border-radius: 50%; background: #16a34a; }
+
+    /* ---------- Spring Slide-Over Drawer ---------- */
+    .drawer-overlay {
+      position: fixed;
+      inset: 0;
+      z-index: 60;
+      background: rgba(17,24,39,0.34);
+      opacity: 0;
+      pointer-events: none;
+      transition: opacity 260ms var(--ease-out);
+    }
+    .drawer-overlay.is-open { opacity: 1; pointer-events: auto; }
+    .drawer {
+      position: fixed;
+      top: 0;
+      right: 0;
+      bottom: 0;
+      width: min(460px, 100vw);
+      background: #fff;
+      z-index: 61;
+      padding: 28px;
+      overflow-y: auto;
+      transform: translateX(100%);
+      transition: transform 380ms var(--ease-spring);
+      box-shadow: -16px 0 48px rgba(0,0,0,0.14);
+    }
+    .drawer.is-open { transform: translateX(0); }
+    .drawer-close {
+      width: 34px; height: 34px; border-radius: 50%;
+      border: 1px solid var(--line-strong); background: #fff;
+      cursor: pointer; display: inline-flex; align-items: center; justify-content: center;
+      margin-bottom: 18px;
+    }
+    .drawer-close:hover { background: var(--bg-soft); }
+    .drawer-cover { border-radius: 14px; overflow: hidden; aspect-ratio: 16 / 9; margin-bottom: 18px; }
+    .drawer h2 { margin: 0 0 6px; font-size: 22px; }
+    .drawer-sub { color: var(--ink-muted); font-size: 14px; margin-bottom: 18px; }
+    .drawer-cta {
+      width: 100%;
+      padding: 13px;
+      border-radius: 10px;
+      border: none;
+      background: var(--brand);
+      color: #fff;
+      font-family: var(--font);
+      font-size: 15px;
+      font-weight: 600;
+      cursor: pointer;
+      margin-top: 20px;
+      transition: background 180ms ease;
+    }
+    .drawer-cta:hover { background: var(--brand-hover); }
+    .spot-item {
+      padding: 14px 0;
+      border-bottom: 1px solid var(--line);
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      gap: 12px;
+    }
+    .spot-item strong { font-size: 14px; display: block; }
+    .spot-item small { color: var(--ink-muted); font-size: 12.5px; }
+    .spot-price { font-size: 13px; font-weight: 600; color: var(--brand); white-space: nowrap; }
+
+    @media (max-width: 1120px) { .card-grid { grid-template-columns: repeat(3, 1fr); } }
+    @media (max-width: 820px) {
+      .card-grid { grid-template-columns: repeat(2, 1fr); }
+      .search-pill { display: none; }
+    }
+    @media (max-width: 520px) {
+      .card-grid { grid-template-columns: 1fr; }
+      .nav-inner, .cat-inner, .main { padding-left: 16px; padding-right: 16px; }
+    }
+  </style>
+</head>
+<body>
+  <div class="preview-banner">
+    静态设计预览页（<strong>方案 A · 现代旅行社区风 + 陶土红 #D94E41</strong>）— 点击顶部搜索条、分类 Tab（带滑动下划线）、收藏按钮或任意卡片体验交互动效
+  </div>
+
+  <div class="search-backdrop" id="searchBackdrop"></div>
+
+  <header class="navbar" id="navbar">
+    <div class="nav-inner">
+      <a class="brand" href="#">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+          <circle cx="12" cy="12" r="10"/><polygon points="16.24 7.76 14.12 14.12 7.76 16.24 9.88 9.88 16.24 7.76"/>
+        </svg>
+        <span>TravelCompanion</span>
+      </a>
+
+      <div class="search-pill" id="searchPill" role="button" tabindex="0">
+        <span class="search-seg">想去哪儿</span>
+        <span class="search-sep"></span>
+        <span class="search-seg is-muted">出行日期</span>
+        <span class="search-sep"></span>
+        <span class="search-seg is-muted">找几位旅伴</span>
+        <button class="search-btn" type="button" aria-label="搜索">
+          <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round">
+            <circle cx="11" cy="11" r="7"/><line x1="20" y1="20" x2="16.65" y2="16.65"/>
+          </svg>
+        </button>
+      </div>
+
+      <div class="nav-right">
+        <a class="nav-link" href="#">计划广场</a>
+        <a class="nav-link" href="#">目的地</a>
+        <a class="nav-link is-cta" href="#">发布计划</a>
+        <div class="user-pill">
+          <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+            <line x1="3" y1="6" x2="21" y2="6"/><line x1="3" y1="12" x2="21" y2="12"/><line x1="3" y1="18" x2="21" y2="18"/>
+          </svg>
+          <span class="avatar">林</span>
+        </div>
+      </div>
+    </div>
+  </header>
+
+  <nav class="cat-bar" aria-label="旅行分类">
+    <div class="cat-inner">
+      <div class="cat-scroll" id="catScroll">
+        <button class="cat-tab is-active" data-cat="all">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor"><rect x="3" y="3" width="7" height="7" rx="1"/><rect x="14" y="3" width="7" height="7" rx="1"/><rect x="3" y="14" width="7" height="7" rx="1"/><rect x="14" y="14" width="7" height="7" rx="1"/></svg>
+          <span>全部行程</span>
+        </button>
+        <button class="cat-tab" data-cat="nature">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor"><path d="M8 21l4-10 4 10"/><path d="M3 21l6-14 4 8 4-6 4 12"/></svg>
+          <span>自然风光</span>
+        </button>
+        <button class="cat-tab" data-cat="culture">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor"><path d="M3 21h18"/><path d="M5 21V10"/><path d="M19 21V10"/><path d="M9 21v-6h6v6"/><path d="M2 10l10-6 10 6"/></svg>
+          <span>历史人文</span>
+        </button>
+        <button class="cat-tab" data-cat="island">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor"><path d="M2 18c2-2 4-2 6 0s4 2 6 0 4-2 6 0"/><circle cx="12" cy="8" r="4"/></svg>
+          <span>海岛度假</span>
+        </button>
+        <button class="cat-tab" data-cat="city">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor"><path d="M3 21V7l6-3v17"/><path d="M9 21V10h6v11"/><path d="M15 21V5l6 3v13"/></svg>
+          <span>都市漫游</span>
+        </button>
+        <button class="cat-tab" data-cat="photo">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor"><path d="M23 19a2 2 0 0 1-2 2H3a2 2 0 0 1-2-2V8a2 2 0 0 1 2-2h4l2-3h6l2 3h4a2 2 0 0 1 2 2z"/><circle cx="12" cy="13" r="4"/></svg>
+          <span>摄影慢旅</span>
+        </button>
+        <div class="cat-indicator" id="catIndicator"></div>
+      </div>
+
+      <button class="filter-chip" type="button">
+        <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+          <line x1="4" y1="6" x2="20" y2="6"/><line x1="7" y1="12" x2="17" y2="12"/><line x1="10" y1="18" x2="14" y2="18"/>
+        </svg>
+        筛选条件
+      </button>
+    </div>
+  </nav>
+
+  <main class="main">
+    <div class="feed-heading">
+      <h1 id="feedTitle">正在招募旅伴的热门计划</h1>
+      <span class="feed-count" id="feedCount">共 8 条行程</span>
+    </div>
+    <section class="card-grid" id="cardGrid"></section>
+  </main>
+
+  <footer class="tokens-strip">
+    <div class="swatches">
+      <span class="swatch"><i style="background:#FFFFFF"></i>画布 #FFFFFF</span>
+      <span class="swatch"><i style="background:#111827"></i>主墨 #111827</span>
+      <span class="swatch"><i style="background:#D94E41"></i>陶土红 #D94E41</span>
+      <span class="swatch"><i style="background:#EBEBEB"></i>分割线 #EBEBEB</span>
+      <span class="swatch">字体：DM Sans + PingFang SC</span>
+    </div>
+    <div class="status-line"><span class="status-dot"></span>TravelCompanion 设计令牌规范 · 方案 A 定稿预览</div>
+  </footer>
+
+  <!-- Slide-Over Drawer -->
+  <div class="drawer-overlay" id="drawerOverlay"></div>
+  <aside class="drawer" id="drawer" aria-label="行程详情">
+    <button class="drawer-close" id="drawerClose" aria-label="关闭">
+      <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+        <line x1="18" y1="6" x2="6" y2="18"/><line x1="6" y1="6" x2="18" y2="18"/>
+      </svg>
+    </button>
+    <div id="drawerBody"></div>
+  </aside>
+
+  <script>
+    const trips = [
+      {
+        id: 1, cat: 'photo', badge: '匹配度 94%',
+        title: '大理 · 慢节奏环洱海摄影小队',
+        dates: '2027.05.01 – 05.05 · 差 2 人',
+        price: '¥2,800', rating: '99.2', host: '林小鹿',
+        grad: ['#2c4c57', '#6c919b', '#e2c3a4'],
+        sun: { cx: 290, cy: 78, r: 34, c: '#fcebd2' },
+        hills: ['M0 190 Q90 120 185 155 T400 135 L400 240 L0 240 Z', 'M0 205 Q130 155 250 185 T400 165 L400 240 L0 240 Z'],
+        spots: [['洱海生态廊道', '建议 3.5h · 沿湖骑行', '免费'], ['喜洲古镇', '建议 2.5h · 麦田拍照', '免费'], ['大理古城', '建议 3h · 夜景与美食', '免费']]
+      },
+      {
+        id: 2, cat: 'nature', badge: '热门拼车',
+        title: '川西 · 稻城新都桥轻徒步自驾',
+        dates: '2027.04.30 – 05.04 · 差 1 人',
+        price: '¥3,400', rating: '98.5', host: '陈行者',
+        grad: ['#1f3a34', '#4d7c6f', '#c9d9c8'],
+        sun: { cx: 110, cy: 70, r: 28, c: '#eef5ea' },
+        hills: ['M0 175 L85 95 L165 155 L260 80 L400 165 L400 240 L0 240 Z', 'M0 200 Q140 140 270 188 T400 150 L400 240 L0 240 Z'],
+        spots: [['鱼子西观景台', '日落金山绝佳机位', '¥20'], ['墨石公园', '异域星球地貌', '¥60'], ['新都桥十里画廊', '公路摄影', '免费']]
+      },
+      {
+        id: 3, cat: 'culture', badge: '精选人文',
+        title: '西安 · 博物馆与盛唐夜景深度游',
+        dates: '2027.04.03 – 04.06 · 差 1 人',
+        price: '¥1,850', rating: '97.8', host: '苏念',
+        grad: ['#4c2824', '#8e443d', '#dfb294'],
+        sun: { cx: 210, cy: 90, r: 42, c: '#f8dfc2' },
+        hills: ['M0 185 H70 V140 H130 V165 H270 V135 H330 V185 H400 V240 H0 Z', 'M0 205 H400 V240 H0 Z'],
+        spots: [['秦始皇帝陵博物院', '建议 4h · 需提前预约', '¥120'], ['陕西历史博物馆', '建议 3h · 珍品必看', '免费'], ['大唐不夜城', '建议 2.5h · 夜间漫步', '免费']]
+      },
+      {
+        id: 4, cat: 'island', badge: '海岛慢旅',
+        title: '厦门 · 鼓浪屿与环岛路骑行周末',
+        dates: '2027.04.17 – 04.19 · 差 2 人',
+        price: '¥1,600', rating: '98.0', host: '周屿',
+        grad: ['#1d4e66', '#4a90a8', '#cbe4e9'],
+        sun: { cx: 300, cy: 66, r: 30, c: '#fff3d6' },
+        hills: ['M0 175 Q100 155 200 175 T400 170 L400 240 L0 240 Z', 'M0 198 Q95 182 190 198 T400 194 L400 240 L0 240 Z'],
+        spots: [['鼓浪屿', '建议 5h · 轮渡往返', '¥35'], ['环岛路木栈道', '建议 2.5h · 日落骑行', '免费'], ['沙坡尾艺术西区', '建议 2h · 文创咖啡', '免费']]
+      },
+      {
+        id: 5, cat: 'city', badge: '春茶季',
+        title: '杭州 · 西湖灵隐寺与茶山轻漫游',
+        dates: '2027.03.20 – 03.22 · 差 2 人',
+        price: '¥1,100', rating: '99.0', host: '林小鹿',
+        grad: ['#2e4347', '#6c8b7f', '#d9e0d2'],
+        sun: { cx: 140, cy: 84, r: 32, c: '#f6f3e4' },
+        hills: ['M0 180 Q110 135 220 170 T400 150 L400 240 L0 240 Z', 'M0 202 Q150 172 300 198 T400 188 L400 240 L0 240 Z'],
+        spots: [['西湖风景名胜区', '建议 4h · 断桥至苏堤', '免费'], ['灵隐寺飞来峰', '建议 3h · 禅意山水', '¥75'], ['龙井村茶园', '建议 2h · 春茶品茗', '免费']]
+      },
+      {
+        id: 6, cat: 'city', badge: '美食探店',
+        title: '成都 · 熊猫基地与茶馆慢生活',
+        dates: '2027.04.24 – 04.27 · 差 2 人',
+        price: '¥2,100', rating: '97.5', host: '阿川',
+        grad: ['#3b302b', '#7f5546', '#e6c9ad'],
+        sun: { cx: 260, cy: 82, r: 30, c: '#fae6cc' },
+        hills: ['M0 188 Q90 148 200 176 T400 156 L400 240 L0 240 Z', 'M0 208 Q140 180 280 205 T400 196 L400 240 L0 240 Z'],
+        spots: [['大熊猫繁育研究基地', '建议 3.5h · 早去最活跃', '¥55'], ['武侯祠与锦里', '建议 3h · 三国文化', '¥50'], ['宽窄巷子', '建议 2h · 喝茶淘物', '免费']]
+      },
+      {
+        id: 7, cat: 'island', badge: '避寒度假',
+        title: '三亚 · 蜈支洲岛潜水与日落拼房',
+        dates: '2027.01.18 – 01.22 · 差 1 人',
+        price: '¥3,800', rating: '96.9', host: '江晚',
+        grad: ['#124559', '#2b7a94', '#a8dadc'],
+        sun: { cx: 195, cy: 108, r: 44, c: '#ffe8c2' },
+        hills: ['M0 165 Q100 150 200 168 T400 162 L400 240 L0 240 Z', 'M0 195 Q120 182 240 196 T400 190 L400 240 L0 240 Z'],
+        spots: [['蜈支洲岛', '玻璃海与潜水体验', '¥140'], ['亚龙湾森林公园', '俯瞰海湾雨林', '¥158'], ['椰梦长廊', '日落海滨散步', '免费']]
+      },
+      {
+        id: 8, cat: 'photo', badge: '小众出片',
+        title: '桂林阳朔 · 遇龙河竹筏与日出',
+        dates: '2027.05.02 – 05.05 · 差 2 人',
+        price: '¥2,200', rating: '98.4', host: '沈青',
+        grad: ['#243b37', '#557b72', '#cfdcd2'],
+        sun: { cx: 105, cy: 76, r: 28, c: '#f4f0dc' },
+        hills: ['M0 190 Q45 92 92 185 Q148 80 205 188 Q265 110 325 182 Q365 130 400 178 L400 240 L0 240 Z', 'M0 212 Q120 192 260 210 T400 202 L400 240 L0 240 Z'],
+        spots: [['遇龙河竹筏', '水墨山水漂流', '¥160'], ['相公山日出', '俯瞰漓江第一湾', '¥60'], ['十里画廊', '骑行田园风光', '免费']]
+      }
+    ];
+
+    function buildCoverSVG(t) {
+      const gid = 'g' + t.id;
+      return `
+        <svg class="cover-art" viewBox="0 0 400 240" preserveAspectRatio="xMidYMid slice" xmlns="http://www.w3.org/2000/svg">
+          <defs>
+            <linearGradient id="${gid}" x1="0" y1="0" x2="0" y2="1">
+              <stop offset="0%" stop-color="${t.grad[0]}" />
+              <stop offset="58%" stop-color="${t.grad[1]}" />
+              <stop offset="100%" stop-color="${t.grad[2]}" />
+            </linearGradient>
+          </defs>
+          <rect width="400" height="240" fill="url(#${gid})" />
+          <circle cx="${t.sun.cx}" cy="${t.sun.cy}" r="${t.sun.r}" fill="${t.sun.c}" opacity="0.88" />
+          <path d="${t.hills[0]}" fill="${t.grad[0]}" opacity="0.58" />
+          <path d="${t.hills[1]}" fill="${t.grad[0]}" opacity="0.88" />
+        </svg>`;
+    }
+
+    const grid = document.getElementById('cardGrid');
+    const feedCount = document.getElementById('feedCount');
+    const likedSet = new Set();
+
+    function renderTrips(cat = 'all') {
+      const list = cat === 'all' ? trips : trips.filter(t => t.cat === cat);
+      feedCount.textContent = `共 ${list.length} 条行程`;
+      grid.innerHTML = list.map((t, i) => `
+        <article class="trip-card" style="animation-delay:${i * 45}ms" data-id="${t.id}">
+          <div class="cover-wrap">
+            ${buildCoverSVG(t)}
+            <span class="cover-badge">${t.badge}</span>
+            <button class="fav-btn ${likedSet.has(t.id) ? 'is-liked' : ''}" data-fav="${t.id}" aria-label="收藏">
+              <svg width="15" height="15" viewBox="0 0 24 24" fill="${likedSet.has(t.id) ? 'currentColor' : 'none'}" stroke="currentColor" stroke-width="2">
+                <path d="M20.84 4.61a5.5 5.5 0 0 0-7.78 0L12 5.67l-1.06-1.06a5.5 5.5 0 0 0-7.78 7.78L12 21.23l8.84-8.84a5.5 5.5 0 0 0 0-7.78z"/>
+              </svg>
+            </button>
+          </div>
+          <div class="card-row-1">
+            <span class="card-title">${t.title}</span>
+            <span class="card-rating">★ ${t.rating}</span>
+          </div>
+          <div class="card-meta">${t.dates} · 发起人 ${t.host}</div>
+          <div class="card-price"><strong>${t.price}</strong> <span>/ 人预估</span></div>
+        </article>
+      `).join('');
+    }
+
+    // Sliding Underline Indicator
+    const catScroll = document.getElementById('catScroll');
+    const indicator = document.getElementById('catIndicator');
+    function moveIndicator(el) {
+      const rect = el.getBoundingClientRect();
+      const parentRect = catScroll.getBoundingClientRect();
+      indicator.style.width = `${rect.width}px`;
+      indicator.style.transform = `translateX(${rect.left - parentRect.left + catScroll.scrollLeft}px)`;
+    }
+
+    catScroll.addEventListener('click', e => {
+      const btn = e.target.closest('.cat-tab');
+      if (!btn) return;
+      catScroll.querySelectorAll('.cat-tab').forEach(b => b.classList.remove('is-active'));
+      btn.classList.add('is-active');
+      moveIndicator(btn);
+      renderTrips(btn.dataset.cat);
+    });
+
+    // Search Pill Expand Interaction
+    const searchPill = document.getElementById('searchPill');
+    const searchBackdrop = document.getElementById('searchBackdrop');
+    searchPill.addEventListener('click', () => {
+      searchPill.classList.toggle('is-expanded');
+      searchBackdrop.classList.toggle('is-open');
+    });
+    searchBackdrop.addEventListener('click', () => {
+      searchPill.classList.remove('is-expanded');
+      searchBackdrop.classList.remove('is-open');
+    });
+
+    // Card click -> Drawer or Fav toggle
+    const drawer = document.getElementById('drawer');
+    const drawerOverlay = document.getElementById('drawerOverlay');
+    const drawerBody = document.getElementById('drawerBody');
+    function closeDrawer() {
+      drawer.classList.remove('is-open');
+      drawerOverlay.classList.remove('is-open');
+    }
+    document.getElementById('drawerClose').addEventListener('click', closeDrawer);
+    drawerOverlay.addEventListener('click', closeDrawer);
+
+    grid.addEventListener('click', e => {
+      const favBtn = e.target.closest('[data-fav]');
+      if (favBtn) {
+        e.stopPropagation();
+        const id = Number(favBtn.dataset.fav);
+        if (likedSet.has(id)) likedSet.delete(id); else likedSet.add(id);
+        favBtn.classList.toggle('is-liked');
+        favBtn.querySelector('svg').setAttribute('fill', likedSet.has(id) ? 'currentColor' : 'none');
+        return;
+      }
+      const card = e.target.closest('.trip-card');
+      if (!card) return;
+      const t = trips.find(x => x.id === Number(card.dataset.id));
+      if (!t) return;
+      drawerBody.innerHTML = `
+        <div class="drawer-cover">${buildCoverSVG(t)}</div>
+        <h2>${t.title}</h2>
+        <div class="drawer-sub">${t.dates} · 发起人 ${t.host}（信用分 ${t.rating}）</div>
+        <div style="font-size:13px;font-weight:700;margin-bottom:8px;">关联目的地精选景点</div>
+        ${t.spots.map(s => `
+          <div class="spot-item">
+            <div><strong>${s[0]}</strong><small>${s[1]}</small></div>
+            <span class="spot-price">${s[2]}</span>
+          </div>
+        `).join('')}
+        <button class="drawer-cta" onclick="alert('正式开发接入后，这里会打开入队申请与四维匹配度雷达图')">申请加入 · 预估 ${t.price} / 人</button>
+      `;
+      drawer.classList.add('is-open');
+      drawerOverlay.classList.add('is-open');
+    });
+
+    window.addEventListener('scroll', () => {
+      document.getElementById('navbar').classList.toggle('is-scrolled', window.scrollY > 12);
+    });
+
+    window.addEventListener('resize', () => {
+      const active = catScroll.querySelector('.cat-tab.is-active');
+      if (active) moveIndicator(active);
+    });
+
+    renderTrips('all');
+    requestAnimationFrame(() => moveIndicator(catScroll.querySelector('.cat-tab.is-active')));
+  </script>
+</body>
+</html>

@@ -1,0 +1,101 @@
+[
+  {
+    "scale_n": 15,
+    "algorithm": "Random",
+    "objective": 11.29,
+    "compatibility": 34.57,
+    "avg_pair": 39.1,
+    "least_misery": 26.14,
+    "overlap_days": 1.2,
+    "feasible_rate_pct": 0.0,
+    "elapsed_ms": 0.04
+  },
+  {
+    "scale_n": 15,
+    "algorithm": "Greedy-Avg",
+    "objective": 31.17,
+    "compatibility": 45.73,
+    "avg_pair": 50.49,
+    "least_misery": 36.9,
+    "overlap_days": 2.47,
+    "feasible_rate_pct": 20.0,
+    "elapsed_ms": 0.02
+  },
+  {
+    "scale_n": 15,
+    "algorithm": "Hybrid-AGA",
+    "objective": 47.91,
+    "compatibility": 50.34,
+    "avg_pair": 54.0,
+    "least_misery": 43.55,
+    "overlap_days": 3.67,
+    "feasible_rate_pct": 46.7,
+    "elapsed_ms": 38.89
+  },
+  {
+    "scale_n": 30,
+    "algorithm": "Random",
+    "objective": 12.99,
+    "compatibility": 36.18,
+    "avg_pair": 39.99,
+    "least_misery": 29.1,
+    "overlap_days": 1.27,
+    "feasible_rate_pct": 0.0,
+    "elapsed_ms": 0.05
+  },
+  {
+    "scale_n": 30,
+    "algorithm": "Greedy-Avg",
+    "objective": 45.6,
+    "compatibility": 52.51,
+    "avg_pair": 56.77,
+    "least_misery": 44.6,
+    "overlap_days": 3.4,
+    "feasible_rate_pct": 26.7,
+    "elapsed_ms": 0.03
+  },
+  {
+    "scale_n": 30,
+    "algorithm": "Hybrid-AGA",
+    "objective": 54.28,
+    "compatibility": 55.72,
+    "avg_pair": 59.04,
+    "least_misery": 49.55,
+    "overlap_days": 3.67,
+    "feasible_rate_pct": 53.3,
+    "elapsed_ms": 37.98
+  },
+  {
+    "scale_n": 50,
+    "algorithm": "Random",
+    "objective": 11.87,
+    "compatibility": 36.43,
+    "avg_pair": 41.1,
+    "least_misery": 27.76,
+    "overlap_days": 0.87,
+    "feasible_rate_pct": 0.0,
+    "elapsed_ms": 0.07
+  },
+  {
+    "scale_n": 50,
+    "algorithm": "Greedy-Avg",
+    "objective": 45.73,
+    "compatibility": 52.94,
+    "avg_pair": 57.49,
+    "least_misery": 44.49,
+    "overlap_days": 4.07,
+    "feasible_rate_pct": 33.3,
+    "elapsed_ms": 0.05
+  },
+  {
+    "scale_n": 50,
+    "algorithm": "Hybrid-AGA",
+    "objective": 57.03,
+    "compatibility": 58.0,
+    "avg_pair": 61.42,
+    "least_misery": 51.67,
+    "overlap_days": 4.8,
+    "feasible_rate_pct": 86.7,
+    "elapsed_ms": 40.94
+  }
+]
